@@ -19,9 +19,15 @@
 **Free. No API key. Runs on your own computer. It only visits the links you give it.**
 
 A tool that checks a list of links. It tells you which ones work, which are broken, and where redirects end up.
-Need sitemaps, speed checks, sketchy-domain warnings or CSV reports? The paid version does that: **[link-check on Gumroad](https://tidybyte.gumroad.com)**
+Need sitemaps, speed checks, sketchy-domain warnings or CSV reports? The paid version does that: **[link-check on Gumroad](https://tidybyte.gumroad.com/l/link-check)**
 
 MIT license. Python 3.10 or newer, on Windows, Mac and Linux. The checker itself uses only Python's built-in tools.
+
+## Links
+
+- **[Website](https://tidybytetools.github.io/tools/link-check/)** — product page with prices and options
+- **[Apify (no-install cloud version)](https://apify.com/tidybytetools/broken-link-checker)** — pay only for what you use
+- **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/link-check)** — sitemaps, speed checks, sketchy-domain warnings, CSV reports
 
 <!-- mcp-name: io.github.tidybytetools/link-check-lite -->
 
@@ -77,7 +83,7 @@ When you run it in a terminal it ends with one short line about the paid version
 
 ## Lite vs paid
 
-| | lite (free) | [link-check](https://tidybyte.gumroad.com) |
+| | lite (free) | [link-check](https://tidybyte.gumroad.com/l/link-check) |
 |---|---|---|
 | Status codes and broken links | yes | yes |
 | Redirect chain and final URL | yes | yes |
@@ -226,7 +232,7 @@ Tool: `check_links(urls, timeout=10.0)`. Send up to 200 links. It returns one re
     # fail-on-broken: "false"  # pass even if some links are broken
 ```
 
-`@v1` always points to the newest 1.x release. To stay on one exact release, use a full tag like `@v1.1.2`.
+`@v1` always points to the newest 1.x release. To stay on one exact release, use a full tag like `@v1.1.3`.
 
 The step fails if any link is broken. It also writes a short report to the run summary. It installs link-check-lite from PyPI. Your links are sent only to the sites they point to.
 
@@ -274,6 +280,19 @@ python3 -m unittest discover tests
 
 The tests use a tiny local web server, so they don't need the internet.
 
+## FAQ
+
+**What does it check?**
+A text file of links, one per line. It reports status codes, redirects, and broken links.
+
+**Does it crawl my whole site?**
+No. It only checks the links you give it. The Pro version can also read sitemaps.
+
+**Do the links I check get sent somewhere else?**
+Only to the sites those links point to. Nothing is sent to us.
+
+**Does it work with AI apps?**
+Yes. It includes a free MCP server. No API key.
 ## License
 
 MIT. See `LICENSE`.
