@@ -31,7 +31,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.10,<2"]
+mcp = ["mcp>=1.10,<3"]
 
 [project.urls]
 Homepage = "https://tidybytetools.com/tools/link-check/"
