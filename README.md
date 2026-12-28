@@ -7,19 +7,47 @@
   </a>
 </p>
 
-# link-check-lite
+# link-check-lite: broken link checker for Python, CLI and GitHub Actions
 
+**Install in Claude Code:** `claude mcp add link-check-lite -- uvx --from "link-check-lite[mcp]" link-check-lite-mcp`  
+**Use it when you ask:** "Check this site for broken links."
+
+[![Tests](https://github.com/tidybytetools/link-check-lite/actions/workflows/tests.yml/badge.svg)](https://github.com/tidybytetools/link-check-lite/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/tidybytetools/link-check-lite/blob/main/LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![MCP server](https://img.shields.io/badge/MCP-stdio-purple.svg)](#use-it-with-your-ai-app-mcp)
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-green.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.tidybytetools/link-check-lite)
-[![PyPI downloads](https://img.shields.io/pypi/dm/link-check-lite.svg)](https://pypistats.org/packages/link-check-lite)
-[![Glama score](https://glama.ai/mcp/servers/tidybytetools/link-check-lite/badges/score.svg)](https://glama.ai/mcp/servers/tidybytetools/link-check-lite)
+[![Version](https://img.shields.io/github/v/release/tidybytetools/link-check-lite?label=version)](https://github.com/tidybytetools/link-check-lite/releases)
+[![Apify](https://apify.com/actor-badge?actor=tidybytetools/broken-link-checker)](https://apify.com/tidybytetools/broken-link-checker?ref=readme)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tidybytetools/link-check-lite)
+[![PyPI](https://img.shields.io/pypi/v/link-check-lite)](https://pypi.org/project/link-check-lite/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/link-check-lite/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/link-check-lite)
+[![Glama](https://glama.ai/mcp/servers/tidybytetools/link-check-lite/badges/score.svg)](https://glama.ai/mcp/servers/tidybytetools/link-check-lite)
 
 **Free. No API key. Runs on your own computer. It only visits the links you give it.**
 
 A tool that checks a list of links. It tells you which ones work, which are broken, and where redirects end up.
-Need sitemaps, speed checks, sketchy-domain warnings or CSV reports? The paid version does that: **[link-check on Gumroad](https://tidybyte.gumroad.com/l/link-check)**
+
+This is a free broken link checker written in Python. Download it with `pip install link-check-lite`, run it from the command line, call it from your own Python code, or use it as a GitHub Action. It is not an npm package. If you want a broken link checker API with no install, the hosted version on [Apify](https://apify.com/tidybytetools/broken-link-checker?ref=readme) takes a list of links and returns the results.
+
+## Example
+
+Input (a text file with one URL per line):
+
+```
+https://example.com/
+https://example.com/this-page-does-not-exist
+```
+
+Output from an actual run of `link-check-lite`:
+
+```
+OK   200 https://example.com/
+FAIL 404 https://example.com/this-page-does-not-exist
+
+2 checked, 1 ok, 1 broken
+```
+
+A 404 or 410 is broken. A 301 still works; you may want to update the old address.
+
+Need sitemaps, speed checks, sketchy-domain warnings or CSV reports? The paid version does that: **[link-check on Gumroad](https://tidybyte.gumroad.com/l/link-check?utm_source=github&utm_medium=readme&utm_campaign=link-check-lite)**
 
 MIT license. Python 3.10 or newer, on Windows, Mac and Linux. The checker itself uses only Python's built-in tools.
 
@@ -27,20 +55,24 @@ Also searched as: ES: comprobar enlaces rotos, enlaces 404 / PT: verificar links
 
 ## Links
 
-- **[Website](https://tidybytetools.github.io/tools/link-check/)** — product page with prices and options
-- **[Apify (no-install cloud version)](https://apify.com/tidybytetools/broken-link-checker)** — pay only for what you use
-- **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/link-check)** — sitemaps, speed checks, sketchy-domain warnings, CSV reports
+- **[Website](https://tidybytetools.com/tools/link-check/?utm_source=github&utm_medium=readme&utm_campaign=link-check-lite)** — product page with prices and options
+- **[Apify (no-install cloud version)](https://apify.com/tidybytetools/broken-link-checker?ref=readme)** — pay only for what you use
+- **[Hosted HTTP Status Checker on Apify](https://apify.com/tidybytetools/http-status-checker?ref=readme)** — thousands of URLs, on a schedule, no install
+- **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/link-check?utm_source=github&utm_medium=readme&utm_campaign=link-check-lite)** — sitemaps, speed checks, sketchy-domain warnings, CSV reports
 
 <!-- mcp-name: io.github.tidybytetools/link-check-lite -->
-
-## Before and after
-
-Before: a URL, or a text file with one URL per line. After: the HTTP status, the redirect chain, and the final URL for each link. A 404 or 410 is broken. A 301 still works; you may want to update the old address.
+<!-- mcp-name: com.tidybytetools/link-check-lite -->
 
 ## Install
 
 ```
 pip install link-check-lite
+```
+
+The basic install is small. The MCP server for your AI app is optional and needs the `mcp` extra, which pulls in a bigger package:
+
+```
+pip install "link-check-lite[mcp]"
 ```
 
 Or use pipx, which keeps it in its own space:
@@ -64,18 +96,35 @@ link-check-lite links.txt
 link-check-lite links.txt -w 3 --timeout 20   # gentler and more patient
 ```
 
-Example run:
-
-```
-OK   200 https://example.com/
-OK   200 https://httpbin.org/redirect/2  -> https://httpbin.org/get (2 redirects)
-FAIL 404 https://example.com/old-page
-FAIL --- https://no-such-site.example  ([Errno -2] Name or service not known)
-
-4 checked, 2 ok, 2 broken
-```
+See the real sample run at the top of this page.
 
 Exit code is 0 when every link works and 1 when any link is broken, so it works in a cron job or CI.
+
+## Status mode
+
+Want a compact report with the status code, redirect target and response time? Use `status`. Pass a file, or pipe URLs in (one per line). Lines that start with `#` are skipped. It checks at most 10 URLs at a time and waits up to 10 seconds for each one (you can change both).
+
+```
+link-check-lite status urls.txt
+link-check-lite status urls.txt -w 3 --timeout 20
+cat urls.txt | link-check-lite status
+```
+
+Output from an actual run of `link-check-lite status` (times change a little on each run):
+
+```
+200     53ms  https://example.com/
+301    137ms  https://httpbingo.org/redirect-to?url=https://example.com/&status_code=301  -> https://example.com/ (200)
+404     75ms  https://example.com/this-page-does-not-exist
+
+3 checked
+```
+
+A 301 line shows the first status, then `->` and the address it ended at. The number in parentheses is the final status.
+
+Exit code is 0 when every URL returned a status, and 1 when any URL could not be reached (timeout, bad host). A 404 still counts as a status, so it does not fail the command.
+
+Need thousands of URLs on a schedule, or no install? Use our hosted HTTP Status Checker on Apify: https://apify.com/tidybytetools/http-status-checker?ref=readme
 
 When you run it in a terminal it ends with one short line about the paid version. `--quiet` turns it off, and it never shows when output is piped.
 
@@ -83,19 +132,20 @@ When you run it in a terminal it ends with one short line about the paid version
 
 - **Some sites block bots.** They may answer 403 or 429 even when the page opens fine in a browser.
 - **No JavaScript.** Redirects done with JavaScript are not followed.
-- **Text file only.** No CSV input, no sitemaps, and results print to the screen.
-- **No robots.txt and no per-site rate limit.** It checks 5 links at a time with a small pause. Don't point it at thousands of pages on one site.
+- **Text file (or stdin in status mode).** No CSV input, no sitemaps, and results print to the screen.
+- **No robots.txt and no per-site rate limit.** It checks 5 links at a time (at most 10) with a small pause. Don't point it at thousands of pages on one site.
 - **Not a safety check.** It does not tell you if a link is a scam.
 
 ## Lite vs paid
 
-| | lite (free) | [link-check](https://tidybyte.gumroad.com/l/link-check) |
+| | lite (free) | [link-check](https://tidybyte.gumroad.com/l/link-check?utm_source=github&utm_medium=readme&utm_campaign=link-check-lite) |
 |---|---|---|
 | Status codes and broken links | yes | yes |
 | Redirect chain and final URL | yes | yes |
-| Text file input | yes | yes |
+| Text file input (stdin in status mode) | yes | yes |
+| Response time (`status` mode) | yes | yes |
 | CSV input and sitemap URLs (with sitemap index) | no | yes |
-| Response time and slow-link flag | no | yes |
+| Slow-link flag | no | yes |
 | http vs https checks | no | yes |
 | Look-alike and sketchy domain warnings (local rules) | no | yes |
 | robots.txt and one-hit-per-second per site | no | yes |
@@ -117,15 +167,13 @@ If you need to crawl a big site or check links inside Markdown files, lychee and
 
 ## Use it with your AI app (MCP)
 
-There is a small free MCP server built in. It gives your AI app one tool, `check_links`. No API key or account is needed. It needs [uv](https://docs.astral.sh/uv/), which gives you the `uvx` command.
+There is a small free MCP server (it needs the `mcp` extra: `pip install "link-check-lite[mcp]"`, or just use the `uvx` command below). It gives your AI app two tools, `check_links` and `check_status`. No API key or account is needed. It needs [uv](https://docs.astral.sh/uv/), which gives you the `uvx` command.
 
 Run it by hand to check it starts (it waits quietly for an app to talk to it):
 
 ```
-uvx --from link-check-lite link-check-lite-mcp
+uvx --from "link-check-lite[mcp]" link-check-lite-mcp
 ```
-
-Shorter way to start the same server: `uvx link-check-lite mcp`.
 
 Pick your app below and copy the block. Restart the app after you save.
 
@@ -138,7 +186,7 @@ Open **Settings > Developer > Edit Config**. That opens `claude_desktop_config.j
   "mcpServers": {
     "link-check-lite": {
       "command": "uvx",
-      "args": ["--from", "link-check-lite", "link-check-lite-mcp"]
+      "args": ["--from", "link-check-lite[mcp]", "link-check-lite-mcp"]
     }
   }
 }
@@ -155,7 +203,7 @@ Put the same block in `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` 
   "mcpServers": {
     "link-check-lite": {
       "command": "uvx",
-      "args": ["--from", "link-check-lite", "link-check-lite-mcp"]
+      "args": ["--from", "link-check-lite[mcp]", "link-check-lite-mcp"]
     }
   }
 }
@@ -171,7 +219,7 @@ VS Code uses `servers`, not `mcpServers`. Put this in `.vscode/mcp.json` in your
     "link-check-lite": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "link-check-lite", "link-check-lite-mcp"]
+      "args": ["--from", "link-check-lite[mcp]", "link-check-lite-mcp"]
     }
   }
 }
@@ -180,7 +228,7 @@ VS Code uses `servers`, not `mcpServers`. Put this in `.vscode/mcp.json` in your
 Or add it with one command:
 
 ```
-code --add-mcp '{"name":"link-check-lite","type":"stdio","command":"uvx","args":["--from","link-check-lite","link-check-lite-mcp"]}'
+code --add-mcp '{"name":"link-check-lite","type":"stdio","command":"uvx","args":["--from","link-check-lite[mcp]","link-check-lite-mcp"]}'
 ```
 
 ### Cline
@@ -192,7 +240,7 @@ In the Cline panel, click the **MCP Servers** icon, open **Configure**, then cli
   "mcpServers": {
     "link-check-lite": {
       "command": "uvx",
-      "args": ["--from", "link-check-lite", "link-check-lite-mcp"],
+      "args": ["--from", "link-check-lite[mcp]", "link-check-lite-mcp"],
       "disabled": false,
       "autoApprove": []
     }
@@ -205,7 +253,7 @@ In the Cline panel, click the **MCP Servers** icon, open **Configure**, then cli
 One command:
 
 ```
-codex mcp add link-check-lite -- uvx --from link-check-lite link-check-lite-mcp
+codex mcp add link-check-lite -- uvx --from "link-check-lite[mcp]" link-check-lite-mcp
 ```
 
 Or add this to `~/.codex/config.toml`:
@@ -213,7 +261,7 @@ Or add this to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.link-check-lite]
 command = "uvx"
-args = ["--from", "link-check-lite", "link-check-lite-mcp"]
+args = ["--from", "link-check-lite[mcp]", "link-check-lite-mcp"]
 ```
 
 ### Gemini CLI
@@ -224,7 +272,7 @@ This repo is also a Gemini CLI extension. Install it with:
 gemini extensions install https://github.com/tidybytetools/link-check-lite
 ```
 
-Tool: `check_links(urls, timeout=10.0)`. Send up to 200 links. It returns one result per link.
+Tools: `check_links(urls, timeout=10.0)` and `check_status(urls, timeout=10.0)`. Send up to 200 links. Each returns one result per link. `check_status` is the compact status, redirect target and response time report.
 
 ## Use it in GitHub Actions
 
@@ -238,7 +286,7 @@ Tool: `check_links(urls, timeout=10.0)`. Send up to 200 links. It returns one re
     # fail-on-broken: "false"  # pass even if some links are broken
 ```
 
-`@v1` always points to the newest 1.x release. To stay on one exact release, use a full tag like `@v1.1.3`.
+`@v1` always points to the newest 1.x release. To stay on one exact release, use a full tag like `@v1.2.0`.
 
 The step fails if any link is broken. It also writes a short report to the run summary. It installs link-check-lite from PyPI. Your links are sent only to the sites they point to.
 
@@ -266,16 +314,17 @@ The step fails if any link is broken. It also writes a short report to the run s
 ```python
 from link_check_lite import check_link
 print(check_link("https://example.com"))
-# {'url': 'https://example.com', 'status': 200, 'ok': True, 'final_url': 'https://example.com', 'redirects': [], 'error': None}
+# {'url': 'https://example.com', 'status': 200, 'ok': True, 'final_url': 'https://example.com', 'redirects': [], 'error': None, 'ms': 53}
+# ms is the time in milliseconds (the number changes a little each run)
 ```
 
 ## For AI agents
 
-- **Use when:** you need to know if web links work and where their redirects end up.
-- **Don't use when:** you need to know if a link is safe, need a whole site crawled, or need speed or https checks. Use the paid version for those.
+- **Use when:** you need to know if web links work and where their redirects end up, or you need a bulk status report with response times.
+- **Don't use when:** you need to know if a link is safe, need a whole site crawled, or need a slow-link flag, sitemaps or https checks. Use the paid version for those. For thousands of URLs on a schedule, or no install, use the hosted HTTP Status Checker on Apify: https://apify.com/tidybytetools/http-status-checker?ref=readme
 - **Input:** a list of http(s) URLs (max 200 per MCP call), plus an optional `timeout` in seconds.
-- **Output:** a list of `{url, status, ok, final_url, redirects, error}`. `status` is null when the link could not connect. `ok` is true for 200-399. `redirects` lists each hop as `"CODE url"`.
-- CLI exit code is 0 when all links work and 1 when any link is broken or on error. See also [`llms.txt`](https://github.com/tidybytetools/link-check-lite/blob/main/llms.txt).
+- **Output:** a list of `{url, status, ok, final_url, redirects, error, ms}`. `status` is null when the link could not connect. `ok` is true for 200-399. `redirects` lists each hop as `"CODE url"`. `ms` is the time in milliseconds.
+- CLI exit code for `link-check-lite file` is 0 when all links work and 1 when any link is broken or on error. For `link-check-lite status`, exit 0 means every URL returned a status; exit 1 means one or more could not be reached. See also [`llms.txt`](https://github.com/tidybytetools/link-check-lite/blob/main/llms.txt).
 
 ## Tests
 
@@ -286,10 +335,20 @@ python3 -m unittest discover tests
 
 The tests use a tiny local web server, so they don't need the internet.
 
+## Broken link checker API (no install)
+
+The hosted [Broken Link Checker on Apify](https://apify.com/tidybytetools/broken-link-checker?ref=readme) works as an API. Send it a list of links, a sitemap, or pages to scan, and it returns the status code, redirect chain and final URL for each link. You need an Apify token.
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/tidybytetools~broken-link-checker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"urls": [{"url": "https://example.com/"}]}'
+```
+
 ## FAQ
 
 **What does it check?**
-A text file of links, one per line. It reports status codes, redirects, and broken links.
+A text file of links, one per line. It reports status codes, redirects, and broken links. `status` mode also prints response time, and can read URLs from stdin.
 
 **Does it crawl my whole site?**
 No. It only checks the links you give it. The Pro version can also read sitemaps.
@@ -299,6 +358,16 @@ Only to the sites those links point to. Nothing is sent to us.
 
 **Does it work with AI apps?**
 Yes. It includes a free MCP server. No API key.
+
+**Is there a broken link checker on GitHub?**
+Yes. This repo is it. It is also a [GitHub Action](https://github.com/marketplace/actions/link-check-lite), so you can check a list of links every time you push.
+
+**Is there a Python broken link checker?**
+Yes. link-check-lite is written in Python and needs Python 3.10 or newer. Install it with `pip install link-check-lite`, then run `link-check-lite links.txt`.
+
+**Is this the npm broken-link-checker?**
+No. We do not publish an npm package. The npm broken-link-checker is a Node.js crawler that finds links in web pages. link-check-lite is a Python tool that checks a list of links you give it.
+
 ## License
 
 MIT. See `LICENSE`.

@@ -2,6 +2,34 @@
 
 What changed in link-check-lite, newest first.
 
+## 1.3.0 - 2026-12-15
+
+- **Much smaller install.** The `mcp` package is now an optional extra: `pip install "link-check-lite[mcp]"`. The basic install no longer pulls in about 30 MB of MCP code. The MCP server works the same when the extra is installed. Without it, `link-check-lite-mcp` prints what to install and stops.
+- MCP app setups now start the server with `uvx --from "link-check-lite[mcp]" link-check-lite-mcp`. The old short command `uvx link-check-lite mcp` prints the install hint instead of starting.
+
+## 1.2.4 - 2026-12-02
+
+- Every argument of the MCP tools now has a plain description, so AI helpers know what to send. No other changes.
+
+## 1.2.3 - 2026-12-02
+
+- Links now point to tidybytetools.com. The package is also listed in the MCP Registry as `com.tidybytetools/link-check-lite`, under our own domain. No code changes.
+
+## 1.2.2 - 2026-12-02
+
+- MCP Registry listing: plainer description, an icon, and links to the hosted paid version ([Apify](https://apify.com/tidybytetools/broken-link-checker?ref=mcp-registry)). No code changes.
+
+## 1.2.1 - 2026-12-01
+
+- Fix: a site that answers "too busy" (429, 502, 503, 504) is now tried again up to 2 more times, waiting as long as its Retry-After header asks (at most 10 seconds), so busy sites are no longer reported as broken links.
+
+## 1.2.0 - 2026-11-17
+
+- New: `link-check-lite status` checks a list of URLs (a file, or stdin) and prints the status code, redirect target and response time for each one. Checks stay polite: at most 10 at a time, with a timeout.
+- New: MCP tool `check_status` does the same job for AI apps.
+- Every check result now includes `ms`, the time in milliseconds.
+- README: a real status-mode example, and an honest line that points people who need thousands of URLs or no install to our hosted HTTP Status Checker on Apify.
+
 ## 1.1.4 - 2026-11-09
 
 - Point Homepage, Documentation, and the MCP Registry websiteUrl at the official product page on [tidybytetools.github.io](https://tidybytetools.github.io/tools/link-check/).
